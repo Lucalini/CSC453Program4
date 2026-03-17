@@ -1,4 +1,11 @@
 CSC 453 Program 4
 Luca Verweyen and Sammy Paykel
 
-How to Run:
+Explanation of how well your TinyFS implementation works:
+This implementation of TinyFS works correctly for the required functionality. The disk emulator supports block based reading and writing on a UNIX file, and the file system builds on top of that to manage files using a superblock, inodes, and data blocks. The system is able to create and mount a file system, open and close files, write full file contents, read files one byte at a time, seek within a file, and delete files. Files persist correctly across unmount and remount, and multi block files are handled properly. The demo program shows that all core operations behave as expected.
+
+Explanation of which additional functionality areas you have chosen and how you have shown that it works:
+The additional features implemented are directory listing, file renaming, and timestamps. Directory listing is implemented with tfs_readdir, which scans the root directory and returns all file names, and this is demonstrated in the demo by printing the file list after creating, renaming, and deleting files. File renaming is implemented with tfs_rename, which updates both the root directory entry and the inode, and this is demonstrated by renaming a file and verifying that the new name appears while the file contents remain unchanged. Timestamps are implemented by storing creation, modification, and access times in the inode, and this is demonstrated using tfs_stat, which shows that modification times update after writes and access times update after reads.
+
+Any limitations or bugs your file system has:
+There are a few limitations and small issues in this implementation. File names are limited to 8 characters, and everything is stored in a single root directory with no folders. The maximum file size is limited because each file can only use a fixed number of data block pointers. One issue in the code is that writing a file assumes there is enough space in the inode to store all block pointers, so very large writes could overflow this area. Also, the system does not always fully validate inputs, so some unexpected inputs could cause incorrect behavior. Finally, error handling is somewhat basic, so certain edge cases may not return very clear errors.
